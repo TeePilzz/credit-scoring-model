@@ -1,0 +1,42 @@
+name: ML CI Pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-test-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint with flake8
+        run: flake8 src tests --max-line-length=100
+
+      - name: Check formatting with black
+        run: black --check src tests --line-length=100
+
+      - name: Run unit tests (pytest)
+        run: PYTHONPATH=. pytest tests/ -v
+
+      - name: Validate data schema (Pandera)
+        run: |
+          if [ -f data/raw/UCI_Credit_Card.csv ]; then
+            PYTHONPATH=. python -m src.data.validation data/raw/UCI_Credit_Card.csv
+          else
+            echo "Raw dataset is tracked via DVC; schema validated in unit tests."
+          fi
