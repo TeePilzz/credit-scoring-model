@@ -119,7 +119,8 @@ def main():
         json.dump(best_metrics, f, indent=2)
 
     print(
-        f"\n[OK] Лучшая модель ({best_name}, AUC={best_auc:.4f}) сохранена в models/credit_default_model.pkl"
+        f"\n[OK] Лучшая модель ({best_name}, AUC={best_auc:.4f}) "
+        "сохранена в models/credit_default_model.pkl"
     )
 
 

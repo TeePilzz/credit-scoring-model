@@ -1,7 +1,9 @@
 import os
 import sys
 
+import kagglehub
 import pandas as pd
+from kagglehub import KaggleDatasetAdapter
 from sklearn.model_selection import train_test_split
 
 from src.data.validation import validate_dataframe
@@ -11,10 +13,6 @@ DATASET_URL = (
     "https://raw.githubusercontent.com/nsethi31/Kaggle-Data-Credit-Card-Default-Prediction/"
     "master/UCI_Credit_Card.csv"
 )
-
-
-import kagglehub
-from kagglehub import KaggleDatasetAdapter
 
 
 def download_if_needed(raw_path: str):
